@@ -1,0 +1,95 @@
+<p-toast />
+
+<div style="min-height:100vh;display:flex;flex-direction:column;background-color:#f0f4f8">
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header style="
+    background:rgba(255,255,255,0.96);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(148,163,184,0.12);
+    position:sticky;
+    top:0;
+    z-index:50;
+    box-shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 16px rgba(0,0,0,0.03);
+  ">
+    <div style="max-width:1380px;margin:0 auto;padding:0 1.5rem;height:68px;display:flex;align-items:center;justify-content:space-between">
+
+      <!-- Logo -->
+      <a routerLink="/traveler/search" style="text-decoration:none;display:flex;align-items:center;gap:0.875rem">
+        <div style="
+          width:42px;height:42px;
+          border-radius:12px;
+          background:linear-gradient(135deg,#0ea5e9,#0284c7);
+          display:flex;align-items:center;justify-content:center;
+          box-shadow:0 4px 12px rgba(14,165,233,0.35);
+          flex-shrink:0;
+        ">
+          <i class="pi pi-building" style="color:white;font-size:1.1rem"></i>
+        </div>
+        <div>
+          <div style="color:#0f172a;font-weight:700;font-size:1.15rem;letter-spacing:-0.03em;line-height:1">UltraHotel</div>
+          <div style="color:#64748b;font-size:0.63rem;letter-spacing:0.06em;text-transform:uppercase;margin-top:2px;font-weight:600">Portal Viajero</div>
+        </div>
+      </a>
+
+      <!-- Admin link -->
+      <a routerLink="/admin/hotels" style="text-decoration:none">
+        <button
+          pButton
+          label="Panel Admin"
+          icon="pi pi-shield"
+          style="
+            background:transparent;
+            border:1.5px solid rgba(148,163,184,0.35);
+            color:#64748b;
+            border-radius:10px;
+            font-size:0.82rem;
+            font-weight:600;
+            padding:0.5rem 1rem;
+          "
+        ></button>
+      </a>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main style="flex:1">
+    <router-outlet />
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer style="background:white;border-top:1px solid rgba(148,163,184,0.12);padding:1.75rem 1.5rem">
+    <div style="max-width:1380px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+
+      <!-- Brand -->
+      <div style="display:flex;align-items:center;gap:0.625rem">
+        <div style="
+          width:28px;height:28px;
+          border-radius:7px;
+          background:linear-gradient(135deg,#0ea5e9,#0284c7);
+          display:flex;align-items:center;justify-content:center;
+        ">
+          <i class="pi pi-building" style="color:white;font-size:0.72rem"></i>
+        </div>
+        <span style="color:#475569;font-weight:700;font-size:0.875rem">UltraHotel</span>
+      </div>
+
+      <!-- Copyright -->
+      <p style="margin:0;color:#94a3b8;font-size:0.78rem;text-align:center">
+        © 2025 UltraHotel · Sistema de Reservas · Prueba Técnica UltraGroup
+      </p>
+
+      <!-- Links -->
+      <div style="display:flex;gap:1.5rem">
+        <span style="color:#94a3b8;font-size:0.78rem;cursor:pointer">Términos</span>
+        <span style="color:#94a3b8;font-size:0.78rem;cursor:pointer">Privacidad</span>
+        <span style="color:#94a3b8;font-size:0.78rem;cursor:pointer">Soporte</span>
+      </div>
+    </div>
+  </footer>
+</div>

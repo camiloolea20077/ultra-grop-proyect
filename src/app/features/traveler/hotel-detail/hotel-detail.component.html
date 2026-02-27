@@ -1,0 +1,183 @@
+<div style="max-width:1200px;margin:0 auto;padding:1.5rem 1.5rem 3rem">
+
+  <!-- Breadcrumb -->
+  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1.5rem;font-size:0.82rem;color:#64748b">
+    <span style="display:flex;align-items:center;gap:4px;cursor:pointer;font-weight:500" (click)="goBack()">
+      <i class="pi pi-search" style="font-size:0.75rem;color:#0ea5e9"></i>
+      Búsqueda
+    </span>
+    <i class="pi pi-angle-right" style="color:#cbd5e1;font-size:0.75rem"></i>
+    <span style="font-weight:600;color:#1e293b">{{ hotel()?.name }}</span>
+  </div>
+
+  @if (loading()) {
+    <p-skeleton height="420px" styleClass="mb-6 border-round-2xl" />
+    <p-skeleton height="200px" styleClass="border-round-2xl" />
+  } @else if (hotel()) {
+
+    <!-- Hero imagen -->
+    <div style="position:relative;border-radius:20px;overflow:hidden;height:420px;box-shadow:0 12px 40px rgba(0,0,0,0.18);margin-bottom:1.75rem">
+      <img
+        [src]="hotel()!.imageUrl"
+        [alt]="hotel()!.name"
+        style="width:100%;height:100%;object-fit:cover"
+        onerror="this.src='https://placehold.co/1200x420/e2e8f0/64748b?text=Hotel'"
+      />
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,0.78) 100%)"></div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:2rem">
+        <div style="color:#fbbf24;font-size:1.15rem;margin-bottom:0.625rem;letter-spacing:2px">
+          @for (_ of getStarsArray(hotel()!.stars); track $index) {
+            <i class="pi pi-star-fill"></i>
+          }
+        </div>
+        <h1 style="color:white;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;margin:0 0 0.5rem;letter-spacing:-0.03em;line-height:1.15">{{ hotel()!.name }}</h1>
+        <p style="color:rgba(255,255,255,0.75);margin:0;font-size:0.95rem;display:flex;align-items:center;gap:6px">
+          <i class="pi pi-map-marker" style="color:#38bdf8"></i>
+          {{ hotel()!.address }}, {{ hotel()!.city }}
+        </p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Descripción + Habitaciones -->
+      <div class="col-12 md:col-8">
+
+        <!-- Descripción -->
+        <div style="background:white;border-radius:16px;padding:1.5rem;margin-bottom:1.5rem;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+          <h2 style="font-size:1.1rem;font-weight:700;color:#0f172a;margin:0 0 0.875rem;display:flex;align-items:center;gap:0.5rem">
+            <i class="pi pi-info-circle" style="color:#0ea5e9"></i>
+            Sobre el hotel
+          </h2>
+          <p style="color:#475569;line-height:1.8;margin:0;font-size:0.9rem">{{ hotel()!.description }}</p>
+        </div>
+
+        <!-- Habitaciones -->
+        <h2 style="font-size:1.1rem;font-weight:700;color:#0f172a;margin:0 0 1rem;display:flex;align-items:center;gap:0.5rem">
+          <i class="pi pi-th-large" style="color:#0ea5e9"></i>
+          Habitaciones disponibles
+        </h2>
+
+        @if (rooms().length === 0) {
+          <div style="background:white;border-radius:16px;padding:3rem;text-align:center;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+            <div style="width:60px;height:60px;border-radius:14px;background:#f0f9ff;display:flex;align-items:center;justify-content:center;margin:0 auto 0.875rem">
+              <i class="pi pi-inbox" style="font-size:1.75rem;color:#bae6fd"></i>
+            </div>
+            <p style="color:#64748b;margin:0;font-size:0.9rem">No hay habitaciones disponibles en este momento</p>
+          </div>
+        }
+
+        @for (room of rooms(); track room.id) {
+          <div
+            style="
+              background:white;
+              border-radius:16px;
+              padding:1.25rem 1.5rem;
+              margin-bottom:1rem;
+              cursor:pointer;
+              transition:all 0.2s ease;
+              box-shadow:0 2px 8px rgba(0,0,0,0.05);
+            "
+            [style.border]="selectedRoom()?.id === room.id ? '2px solid #0ea5e9' : '1px solid rgba(148,163,184,0.15)'"
+            [style.box-shadow]="selectedRoom()?.id === room.id ? '0 4px 16px rgba(14,165,233,0.2)' : '0 2px 8px rgba(0,0,0,0.05)'"
+            (click)="selectRoom(room)"
+          >
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+              <div style="flex:1">
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem">
+                  <span style="background:#e0f2fe;color:#0369a1;border-radius:8px;padding:4px 12px;font-size:0.8rem;font-weight:600">
+                    {{ getRoomTypeLabel(room.type) }}
+                  </span>
+                  <span style="color:#64748b;font-size:0.8rem;display:flex;align-items:center;gap:4px">
+                    <i class="pi pi-map-marker" style="font-size:0.7rem;color:#94a3b8"></i>
+                    {{ getLocationLabel(room.location) }}
+                  </span>
+                  <span style="color:#64748b;font-size:0.8rem;display:flex;align-items:center;gap:4px">
+                    <i class="pi pi-users" style="font-size:0.7rem;color:#94a3b8"></i>
+                    Hasta {{ room.capacity }} personas
+                  </span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px">
+                  @for (amenity of room.amenities; track amenity) {
+                    <span style="background:#f8fafc;color:#64748b;border-radius:6px;padding:3px 8px;font-size:0.75rem;border:1px solid rgba(148,163,184,0.2)">{{ amenity }}</span>
+                  }
+                </div>
+              </div>
+
+              <div style="text-align:right">
+                <div style="font-size:0.68rem;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Por noche</div>
+                <div style="font-size:1.3rem;font-weight:800;color:#0284c7;letter-spacing:-0.03em">
+                  {{ (room.baseCost + room.taxes) | currency:'COP':'symbol-narrow':'1.0-0' }}
+                </div>
+                <div style="font-size:0.72rem;color:#94a3b8;margin-top:2px">
+                  Base {{ room.baseCost | currency:'COP':'symbol-narrow':'1.0-0' }} + Imp {{ room.taxes | currency:'COP':'symbol-narrow':'1.0-0' }}
+                </div>
+              </div>
+            </div>
+
+            @if (selectedRoom()?.id === room.id) {
+              <div style="margin-top:1.125rem;padding-top:1rem;border-top:1px solid rgba(14,165,233,0.25);display:flex;justify-content:flex-end">
+                <button
+                  pButton
+                  label="Reservar esta habitación"
+                  icon="pi pi-calendar-plus"
+                  style="background:linear-gradient(135deg,#0ea5e9,#0284c7);border:none;border-radius:12px;font-weight:700"
+                  (click)="proceedToBooking(room); $event.stopPropagation()"
+                ></button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-12 md:col-4">
+        <div style="background:white;border-radius:16px;padding:1.25rem;position:sticky;top:88px;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+          <h3 style="font-size:1rem;font-weight:700;color:#0f172a;margin:0 0 1rem">Tus fechas</h3>
+
+          @if (searchStore.criteria()) {
+            <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid rgba(148,163,184,0.13)">
+              <div style="display:flex;align-items:center;gap:0.75rem;background:#f0f9ff;border-radius:12px;padding:0.875rem">
+                <i class="pi pi-sign-in" style="color:#0284c7;font-size:1.1rem"></i>
+                <div>
+                  <div style="color:#94a3b8;font-size:0.68rem;font-weight:600;text-transform:uppercase">Check-in</div>
+                  <div style="font-weight:600;color:#1e293b;font-size:0.9rem">{{ searchStore.criteria()!.checkIn }}</div>
+                </div>
+              </div>
+              @if (searchStore.criteria()!.checkOut) {
+                <div style="display:flex;align-items:center;gap:0.75rem;background:#f0fdf4;border-radius:12px;padding:0.875rem">
+                  <i class="pi pi-sign-out" style="color:#059669;font-size:1.1rem"></i>
+                  <div>
+                    <div style="color:#94a3b8;font-size:0.68rem;font-weight:600;text-transform:uppercase">Check-out</div>
+                    <div style="font-weight:600;color:#1e293b;font-size:0.9rem">{{ searchStore.criteria()!.checkOut }}</div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @if (selectedRoom()) {
+            <div>
+              <div style="font-size:0.75rem;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.375rem">Seleccionada</div>
+              <div style="font-weight:600;color:#1e293b;font-size:0.9rem;margin-bottom:1rem">
+                {{ getRoomTypeLabel(selectedRoom()!.type) }} · {{ getLocationLabel(selectedRoom()!.location) }}
+              </div>
+              <button
+                pButton
+                label="Confirmar selección"
+                icon="pi pi-check"
+                class="w-full"
+                style="background:linear-gradient(135deg,#0ea5e9,#0284c7);border:none;border-radius:12px;font-weight:700"
+                (click)="proceedToBooking(selectedRoom()!)"
+              ></button>
+            </div>
+          } @else {
+            <div style="text-align:center;padding:1.25rem 0">
+              <i class="pi pi-hand-pointer" style="font-size:1.5rem;color:#cbd5e1;display:block;margin-bottom:0.5rem"></i>
+              <p style="color:#94a3b8;font-size:0.85rem;margin:0">Selecciona una habitación para continuar</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

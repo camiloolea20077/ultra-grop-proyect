@@ -1,0 +1,281 @@
+<div style="max-width:1100px;margin:0 auto;padding:1.5rem 1.5rem 3rem">
+
+  <!-- Breadcrumb -->
+  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1.5rem;font-size:0.82rem;color:#64748b">
+    <span style="display:flex;align-items:center;gap:4px;cursor:pointer;font-weight:500" (click)="router.navigate(['/traveler/search'])">
+      <i class="pi pi-search" style="font-size:0.75rem;color:#0ea5e9"></i>
+      Búsqueda
+    </span>
+    <i class="pi pi-angle-right" style="color:#cbd5e1;font-size:0.75rem"></i>
+    <span style="cursor:pointer;font-weight:500" (click)="goBack()">{{ searchStore.selectedHotel()?.name }}</span>
+    <i class="pi pi-angle-right" style="color:#cbd5e1;font-size:0.75rem"></i>
+    <span style="font-weight:600;color:#1e293b">Datos del Huésped</span>
+  </div>
+
+  <div class="grid">
+    <!-- Formulario -->
+    <div class="col-12 md:col-8">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <!-- Sección: datos del huésped -->
+        <div style="background:white;border-radius:16px;padding:1.5rem;margin-bottom:1.25rem;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+          <h2 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin:0 0 1.25rem;display:flex;align-items:center;gap:0.75rem">
+            <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#0284c7);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 8px rgba(14,165,233,0.35)">
+              <i class="pi pi-user" style="color:white;font-size:0.95rem"></i>
+            </div>
+            Datos del Huésped
+          </h2>
+
+          <div formGroupName="guest" class="grid">
+            <div class="col-12 field mb-4">
+              <label style="display:block;margin-bottom:0.4rem;font-size:0.8rem;font-weight:600;color:#475569">Nombre completo *</label>
+              <input
+                pInputText
+                formControlName="fullName"
+                placeholder="Ej. Carlos Rodríguez Pérez"
+                class="w-full"
+                style="border-radius:10px;border-color:rgba(148,163,184,0.3)"
+                [class.ng-invalid]="isGuestInvalid('fullName')"
+              />
+              @if (isGuestInvalid('fullName')) {
+                <small class="p-error mt-1 block">Nombre requerido (solo letras)</small>
+              }
+            </div>
+
+            <div class="col-12 md:col-6 field mb-4">
+              <label style="display:block;margin-bottom:0.4rem;font-size:0.8rem;font-weight:600;color:#475569">Fecha de nacimiento *</label>
+              <p-datepicker
+                formControlName="birthDate"
+                dateFormat="dd/mm/yy"
+                [maxDate]="maxBirthDate"
+                placeholder="DD/MM/AAAA"
+                styleClass="w-full"
+                [class.ng-invalid]="isGuestInvalid('birthDate')"
+              />
+              @if (isGuestInvalid('birthDate')) {
+                <small class="p-error mt-1 block">Debe tener al menos 18 años</small>
+              }
+            </div>
+
+            <div class="col-12 md:col-6 field mb-4">
+              <label style="display:block;margin-bottom:0.4rem;font-size:0.8rem;font-weight:600;color:#475569">Género *</label>
+              <p-select
+                formControlName="gender"
+                [options]="genders"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Seleccionar"
+                styleClass="w-full"
+                [class.ng-invalid]="isGuestInvalid('gender')"
+              />
+              @if (isGuestInvalid('gender')) {
+                <small class="p-error mt-1 block">El género es requerido</small>
+              }
+            </div>
+
+            <div class="col-12 md:col-6 field mb-4">
+              <label style="display:block;margin-bottom:0.4rem;font-size:0.8rem;font-weight:600;color:#475569">Tipo de documento *</label>
+              <p-select
+                formControlName="documentType"
+                [options]="documentTypes"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Seleccionar"
+                styleClass="w-full"
+                [class.ng-invalid]="isGuestInvalid('documentType')"
+              />
+              @if (isGuestInvalid('documentType')) {
+                <small class="p-error mt-1 block">El tipo de documento es requerido</small>
+              }
+            </div>
+
+            <div class="col-12 md:col-6 field mb-4">
+              <label style="display:block;margin-bottom:0.4rem;font-size:0.8rem;font-weight:600;color:#475569">Número de documento *</label>
+              <input
+                pInputText
+                formControlName="documentNumber"
+                placeholder="Ej. 79854321"
+                class="w-full"
+                style="border-radius:10px;border-color:rgba(148,163,184,0.3)"
+                [class.ng-invalid]="isGuestInvalid('documentNumber')"
+              />
+              @if (isGuestInvalid('documentNumber')) {
+                <small class="p-error mt-1 block">El número de documento es requerido</small>
+              }
+            </div>
+
+            <div class="col-12 md:col-6 field mb-4">
+              <label style="display:block;margin-bottom:0.4rem;font-size:0.8rem;font-weight:600;color:#475569">Email *</label>
+              <input
+                pInputText
+                formControlName="email"
+                type="email"
+                placeholder="correo@ejemplo.com"
+                class="w-full"
+                style="border-radius:10px;border-color:rgba(148,163,184,0.3)"
+                [class.ng-invalid]="isGuestInvalid('email')"
+              />
+              @if (isGuestInvalid('email')) {
+                <small class="p-error mt-1 block">Email válido requerido</small>
+              }
+            </div>
+
+            <div class="col-12 md:col-6 field mb-4">
+              <label style="display:block;margin-bottom:0.4rem;font-size:0.8rem;font-weight:600;color:#475569">Teléfono *</label>
+              <input
+                pInputText
+                formControlName="phone"
+                placeholder="+57 310 456 7890"
+                class="w-full"
+                style="border-radius:10px;border-color:rgba(148,163,184,0.3)"
+                [class.ng-invalid]="isGuestInvalid('phone')"
+              />
+              @if (isGuestInvalid('phone')) {
+                <small class="p-error mt-1 block">Teléfono celular válido requerido</small>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección: contacto de emergencia -->
+        <div style="background:white;border-radius:16px;padding:1.5rem;margin-bottom:1.25rem;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+          <h2 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin:0 0 1.25rem;display:flex;align-items:center;gap:0.75rem">
+            <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#f43f5e,#e11d48);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 8px rgba(244,63,94,0.35)">
+              <i class="pi pi-phone" style="color:white;font-size:0.95rem"></i>
+            </div>
+            Contacto de Emergencia
+          </h2>
+
+          <div formGroupName="emergencyContact" class="grid">
+            <div class="col-12 md:col-6 field mb-4">
+              <label style="display:block;margin-bottom:0.4rem;font-size:0.8rem;font-weight:600;color:#475569">Nombre completo *</label>
+              <input
+                pInputText
+                formControlName="fullName"
+                placeholder="Nombre del contacto"
+                class="w-full"
+                style="border-radius:10px;border-color:rgba(148,163,184,0.3)"
+                [class.ng-invalid]="isContactInvalid('fullName')"
+              />
+              @if (isContactInvalid('fullName')) {
+                <small class="p-error mt-1 block">El nombre del contacto es requerido</small>
+              }
+            </div>
+            <div class="col-12 md:col-6 field mb-4">
+              <label style="display:block;margin-bottom:0.4rem;font-size:0.8rem;font-weight:600;color:#475569">Teléfono *</label>
+              <input
+                pInputText
+                formControlName="phone"
+                placeholder="+57 310 987 6543"
+                class="w-full"
+                style="border-radius:10px;border-color:rgba(148,163,184,0.3)"
+                [class.ng-invalid]="isContactInvalid('phone')"
+              />
+              @if (isContactInvalid('phone')) {
+                <small class="p-error mt-1 block">El teléfono de contacto es requerido</small>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Acciones -->
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem">
+          <button
+            pButton
+            label="Volver"
+            icon="pi pi-arrow-left"
+            style="background:transparent;border:1.5px solid rgba(148,163,184,0.3);color:#64748b;border-radius:12px;font-weight:600"
+            (click)="goBack()"
+          ></button>
+          <button
+            pButton
+            label="Confirmar Reserva"
+            icon="pi pi-check"
+            type="submit"
+            style="background:linear-gradient(135deg,#0ea5e9,#0284c7);border:none;border-radius:12px;font-weight:700;box-shadow:0 4px 14px rgba(14,165,233,0.35)"
+            [loading]="reservationStore.loading()"
+          ></button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Sidebar resumen -->
+    <div class="col-12 md:col-4">
+      <div style="background:white;border-radius:16px;overflow:hidden;position:sticky;top:88px;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+        <!-- Header del sidebar -->
+        <div style="background:linear-gradient(135deg,#1e3a5f,#0369a1);padding:1.125rem 1.25rem">
+          <h3 style="font-size:0.95rem;font-weight:700;color:white;margin:0;display:flex;align-items:center;gap:0.5rem">
+            <i class="pi pi-receipt" style="font-size:0.9rem"></i>
+            Resumen de Reserva
+          </h3>
+        </div>
+
+        <div style="padding:1.25rem">
+          @if (searchStore.selectedHotel()) {
+            <!-- Hotel -->
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(148,163,184,0.13)">
+              <img
+                [src]="searchStore.selectedHotel()!.imageUrl"
+                [alt]="searchStore.selectedHotel()!.name"
+                style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0"
+                onerror="this.src='https://placehold.co/52x52'"
+              />
+              <div>
+                <div style="font-weight:600;color:#1e293b;font-size:0.875rem;line-height:1.2">{{ searchStore.selectedHotel()!.name }}</div>
+                <div style="color:#64748b;font-size:0.78rem;margin-top:2px;display:flex;align-items:center;gap:4px">
+                  <i class="pi pi-map-marker" style="font-size:0.65rem;color:#0ea5e9"></i>
+                  {{ searchStore.selectedHotel()!.city }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Detalles -->
+            <div style="display:flex;flex-direction:column;gap:0.625rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(148,163,184,0.13)">
+              @if (searchStore.selectedRoom()) {
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem">
+                  <span style="color:#64748b">Habitación</span>
+                  <span style="color:#334155;font-weight:600">{{ searchStore.selectedRoom()!.type }}</span>
+                </div>
+              }
+              @if (searchStore.criteria()?.checkIn) {
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem">
+                  <span style="color:#64748b">Check-in</span>
+                  <span style="color:#334155">{{ searchStore.criteria()!.checkIn }}</span>
+                </div>
+              }
+              @if (searchStore.criteria()?.checkOut) {
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem">
+                  <span style="color:#64748b">Check-out</span>
+                  <span style="color:#334155">{{ searchStore.criteria()!.checkOut }}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem">
+                  <span style="color:#64748b">Noches</span>
+                  <span style="color:#334155;font-weight:600">{{ nights }}</span>
+                </div>
+              }
+            </div>
+
+            @if (searchStore.selectedRoom()) {
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:0.5rem">
+                  <span style="color:#64748b">Costo base</span>
+                  <span style="color:#475569">{{ searchStore.selectedRoom()!.baseCost | currency:'COP':'symbol-narrow':'1.0-0' }}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:1rem">
+                  <span style="color:#64748b">Impuestos</span>
+                  <span style="color:#475569">{{ searchStore.selectedRoom()!.taxes | currency:'COP':'symbol-narrow':'1.0-0' }}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.875rem;border-top:1px solid rgba(148,163,184,0.13)">
+                  <span style="font-weight:700;color:#1e293b;font-size:0.95rem">Total</span>
+                  <span style="font-size:1.35rem;font-weight:800;color:#0284c7;letter-spacing:-0.03em">
+                    {{ totalCost | currency:'COP':'symbol-narrow':'1.0-0' }}
+                  </span>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

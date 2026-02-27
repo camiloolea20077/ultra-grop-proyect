@@ -1,0 +1,26 @@
+<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;gap:1rem">
+  <div>
+    <h2 style="margin:0 0 0.25rem;font-size:1.5rem;font-weight:700;color:#0f172a;letter-spacing:-0.03em;line-height:1.2">{{ title() }}</h2>
+    @if (subtitle()) {
+      <p style="margin:0;color:#64748b;font-size:0.875rem">{{ subtitle() }}</p>
+    }
+  </div>
+  @if (actionLabel()) {
+    <button
+      pButton
+      [label]="actionLabel()!"
+      [icon]="actionIcon() || 'pi pi-plus'"
+      (click)="action.emit()"
+      style="
+        background:linear-gradient(135deg,#6366f1,#4f46e5);
+        border:none;
+        border-radius:10px;
+        font-weight:600;
+        padding:0.6rem 1.125rem;
+        flex-shrink:0;
+        font-size:0.875rem;
+        box-shadow:0 4px 12px rgba(99,102,241,0.35);
+      "
+    ></button>
+  }
+</div>

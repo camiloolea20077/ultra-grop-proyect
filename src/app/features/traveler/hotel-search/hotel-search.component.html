@@ -1,0 +1,359 @@
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section style="
+  position:relative;
+  padding:5rem 1.5rem 3.5rem;
+  overflow:hidden;
+  background:linear-gradient(140deg, #0c1445 0%, #1e3a5f 35%, #0369a1 70%, #0ea5e9 100%);
+">
+  <!-- Blobs de fondo -->
+  <div style="position:absolute;top:-100px;right:-80px;width:380px;height:380px;border-radius:50%;background:rgba(14,165,233,0.16);filter:blur(70px);pointer-events:none"></div>
+  <div style="position:absolute;bottom:-140px;left:-120px;width:340px;height:340px;border-radius:50%;background:rgba(99,102,241,0.2);filter:blur(80px);pointer-events:none"></div>
+  <div style="position:absolute;top:30%;right:22%;width:180px;height:180px;border-radius:50%;background:rgba(56,189,248,0.12);filter:blur(40px);pointer-events:none"></div>
+
+  <!-- Patrón de puntos -->
+  <div style="
+    position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size:28px 28px;
+    pointer-events:none;
+  "></div>
+
+  <div style="position:relative;max-width:1200px;margin:0 auto">
+
+    <!-- Titular -->
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <!-- Badge -->
+      <div style="
+        display:inline-flex;align-items:center;gap:0.5rem;
+        background:rgba(255,255,255,0.1);
+        backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        border-radius:9999px;
+        padding:0.35rem 1rem;
+        margin-bottom:1.25rem;
+      ">
+        <i class="pi pi-map-marker" style="color:#38bdf8;font-size:0.75rem"></i>
+        <span style="color:rgba(255,255,255,0.9);font-size:0.78rem;font-weight:600;letter-spacing:0.04em">Colombia · 8 ciudades disponibles</span>
+      </div>
+
+      <h1 style="
+        color:white;
+        font-size:clamp(1.9rem,4.5vw,3.1rem);
+        font-weight:800;
+        margin:0 0 0.875rem;
+        letter-spacing:-0.04em;
+        line-height:1.1;
+      ">
+        Encuentra tu próximo<br>
+        <span style="color:#38bdf8">destino ideal</span>
+      </h1>
+      <p style="color:rgba(186,230,253,0.85);font-size:1.05rem;margin:0 auto;max-width:520px;line-height:1.7">
+        Descubre los mejores hoteles en las ciudades más icónicas de Colombia
+      </p>
+    </div>
+
+    <!-- Formulario de búsqueda -->
+    <div style="
+      background:white;
+      border-radius:20px;
+      box-shadow:0 25px 60px rgba(0,0,0,0.28),0 0 0 1px rgba(255,255,255,0.06);
+      padding:1.75rem 2rem;
+      max-width:900px;
+      margin:0 auto 2.5rem;
+    ">
+      <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+        <div class="grid align-items-end" style="gap:1rem;margin:0">
+
+          <div class="col-12 md:col-4 field mb-0">
+            <label style="display:block;margin-bottom:0.5rem;font-size:0.8rem;font-weight:600;color:#475569">
+              <i class="pi pi-map-marker" style="color:#0ea5e9;margin-right:4px;font-size:0.75rem"></i>
+              Ciudad de destino
+            </label>
+            <p-select
+              formControlName="city"
+              [options]="cities"
+              placeholder="¿A dónde vas?"
+              styleClass="w-full"
+              [class.ng-invalid]="isInvalid('city')"
+            />
+            @if (isInvalid('city')) {
+              <small class="p-error block mt-1">Selecciona una ciudad</small>
+            }
+          </div>
+
+          <div class="col-12 md:col-3 field mb-0">
+            <label style="display:block;margin-bottom:0.5rem;font-size:0.8rem;font-weight:600;color:#475569">
+              <i class="pi pi-calendar" style="color:#0ea5e9;margin-right:4px;font-size:0.75rem"></i>
+              Check-in
+            </label>
+            <p-datepicker
+              formControlName="checkIn"
+              dateFormat="dd/mm/yy"
+              [minDate]="today"
+              appendTo="bdy"
+              placeholder="Fecha de entrada"
+              styleClass="w-full"
+              [class.ng-invalid]="isInvalid('checkIn')"
+            />
+            @if (isInvalid('checkIn')) {
+              <small class="p-error block mt-1">Fecha requerida</small>
+            }
+          </div>
+
+          <div class="col-12 md:col-3 field mb-0">
+            <label style="display:block;margin-bottom:0.5rem;font-size:0.8rem;font-weight:600;color:#475569">
+              <i class="pi pi-calendar-plus" style="color:#0ea5e9;margin-right:4px;font-size:0.75rem"></i>
+              Check-out
+            </label>
+            <p-datepicker
+              formControlName="checkOut"
+              dateFormat="dd/mm/yy"
+              [minDate]="today"
+              appendTo="bdy"
+              placeholder="Fecha de salida"
+              styleClass="w-full"
+            />
+          </div>
+
+          <div class="col-12 md:col-2">
+            <button
+              pButton
+              label="Buscar"
+              icon="pi pi-search"
+              type="submit"
+              class="w-full"
+              style="
+                background:linear-gradient(135deg,#0ea5e9,#0284c7);
+                border:none;
+                border-radius:12px;
+                font-weight:700;
+                height:44px;
+                font-size:0.9rem;
+              "
+              [loading]="loading()"
+            ></button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Stats -->
+    <div style="display:flex;justify-content:center;gap:2.25rem;flex-wrap:wrap">
+      @for (stat of heroStats; track stat.label) {
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <i [class]="stat.icon" style="color:#38bdf8;font-size:0.88rem"></i>
+          <span style="color:rgba(255,255,255,0.78);font-size:0.82rem;font-weight:500">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESULTADOS
+     ============================================================ -->
+<section style="max-width:1280px;margin:0 auto;padding:2.5rem 1.5rem">
+
+  @if (searched()) {
+    <div style="margin-bottom:1.75rem">
+      @if (results().length > 0) {
+        <h2 style="margin:0 0 0.3rem;font-size:1.4rem;font-weight:700;color:#0f172a;letter-spacing:-0.02em">
+          <span style="color:#0ea5e9">{{ results().length }}</span>
+          hotel{{ results().length !== 1 ? 'es' : '' }} en
+          <span style="color:#0ea5e9">{{ searchForm.get('city')?.value }}</span>
+        </h2>
+        <p style="margin:0;color:#64748b;font-size:0.85rem">Selecciona un hotel para ver habitaciones y reservar</p>
+      } @else {
+        <h2 style="margin:0;font-size:1.4rem;font-weight:700;color:#0f172a">Sin resultados</h2>
+      }
+    </div>
+  }
+
+  <!-- Esqueletos de carga -->
+  @if (loading()) {
+    <div class="grid">
+      @for (_ of [1,2,3]; track $index) {
+        <div class="col-12 md:col-4">
+          <div style="background:white;border-radius:20px;overflow:hidden;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+            <p-skeleton height="210px" />
+            <div style="padding:1.25rem">
+              <p-skeleton width="80%" height="1.3rem" styleClass="mb-2" />
+              <p-skeleton width="55%" height="0.9rem" styleClass="mb-3" />
+              <p-skeleton width="100%" height="0.85rem" styleClass="mb-1" />
+              <p-skeleton width="90%" height="0.85rem" styleClass="mb-4" />
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.875rem;border-top:1px solid rgba(148,163,184,0.12)">
+                <p-skeleton width="38%" height="1.5rem" />
+                <p-skeleton width="28%" height="2.2rem" borderRadius="10px" />
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+  } @else if (searched() && results().length === 0) {
+    <!-- Estado vacío -->
+    <div style="text-align:center;padding:5rem 2rem;background:white;border-radius:20px;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+      <div style="width:80px;height:80px;border-radius:20px;background:#f0f9ff;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem">
+        <i class="pi pi-building" style="font-size:2.25rem;color:#bae6fd"></i>
+      </div>
+      <h3 style="margin:0 0 0.5rem;font-size:1.2rem;font-weight:700;color:#1e293b">No encontramos hoteles</h3>
+      <p style="margin:0 0 1.5rem;color:#64748b;font-size:0.9rem">Intenta con otra ciudad o fechas diferentes</p>
+      <button
+        pButton
+        label="Limpiar búsqueda"
+        icon="pi pi-refresh"
+        style="background:transparent;border:1.5px solid rgba(148,163,184,0.3);color:#64748b;border-radius:10px;font-weight:600"
+        (click)="searched.set(false)"
+      ></button>
+    </div>
+
+  } @else if (results().length > 0) {
+    <!-- ======================================================
+         CARRUSEL DE HOTELES
+         ====================================================== -->
+    <p-carousel
+      [value]="results()"
+      [numVisible]="3"
+      [numScroll]="1"
+      [responsiveOptions]="carouselResponsiveOptions"
+      [circular]="results().length > 3"
+      styleClass="hotel-carousel"
+    >
+      <ng-template pTemplate="item" let-hotel>
+        <div
+          class="hotel-card"
+          style="
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            cursor:pointer;
+            display:flex;
+            flex-direction:column;
+            height:460px;
+            border:1px solid rgba(148,163,184,0.15);
+            box-shadow:0 2px 8px rgba(0,0,0,0.05);
+          "
+          (click)="selectHotel(hotel)"
+        >
+          <!-- Imagen -->
+          <div style="position:relative;height:215px;overflow:hidden;flex-shrink:0">
+            <img
+              class="hotel-card-img"
+              [src]="hotel.imageUrl"
+              [alt]="hotel.name"
+              style="width:100%;height:100%;object-fit:cover;display:block"
+              onerror="this.src='https://placehold.co/400x220/e2e8f0/64748b?text=Hotel'"
+            />
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,0.42) 100%)"></div>
+
+            <!-- Badge estrellas -->
+            <div style="position:absolute;top:12px;left:12px">
+              <span style="
+                background:rgba(255,255,255,0.95);
+                backdrop-filter:blur(6px);
+                border-radius:8px;
+                padding:4px 10px;
+                font-size:0.78rem;
+                font-weight:700;
+                color:#d97706;
+              ">
+                @for (_ of getStarsArray(hotel.stars); track $index) {★}
+              </span>
+            </div>
+
+            <!-- Badge ciudad -->
+            <div style="position:absolute;bottom:12px;right:12px">
+              <span style="
+                background:rgba(15,23,42,0.82);
+                backdrop-filter:blur(6px);
+                color:white;
+                border-radius:8px;
+                padding:4px 10px;
+                font-size:0.78rem;
+                font-weight:600;
+              ">
+                <i class="pi pi-map-marker" style="font-size:0.65rem;margin-right:3px"></i>{{ hotel.city }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Contenido -->
+          <div style="padding:1.125rem 1.25rem;flex:1;display:flex;flex-direction:column">
+            <h3 style="
+              margin:0 0 0.3rem;
+              font-size:1.05rem;
+              font-weight:700;
+              color:#0f172a;
+              letter-spacing:-0.02em;
+              white-space:nowrap;
+              overflow:hidden;
+              text-overflow:ellipsis;
+            ">{{ hotel.name }}</h3>
+
+            <p style="
+              margin:0 0 0.75rem;
+              font-size:0.78rem;
+              color:#64748b;
+              display:flex;
+              align-items:center;
+              gap:4px;
+              white-space:nowrap;
+              overflow:hidden;
+              text-overflow:ellipsis;
+            ">
+              <i class="pi pi-map-marker" style="color:#0ea5e9;font-size:0.65rem;flex-shrink:0"></i>
+              {{ hotel.address }}
+            </p>
+
+            <p style="
+              margin:0;
+              font-size:0.8rem;
+              color:#64748b;
+              line-height:1.6;
+              flex:1;
+              overflow:hidden;
+              display:-webkit-box;
+              -webkit-line-clamp:3;
+              -webkit-box-orient:vertical;
+            ">{{ hotel.description }}</p>
+
+            <!-- Precio + CTA -->
+            <div style="
+              display:flex;
+              align-items:center;
+              justify-content:space-between;
+              padding-top:0.875rem;
+              margin-top:0.875rem;
+              border-top:1px solid rgba(148,163,184,0.13);
+            ">
+              <div>
+                <div style="font-size:0.68rem;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.04em">Desde</div>
+                <div style="font-size:1.25rem;font-weight:800;color:#0284c7;letter-spacing:-0.03em">
+                  {{ getMinPrice(hotel.id) | currency:'COP':'symbol-narrow':'1.0-0' }}
+                  <span style="font-size:0.72rem;color:#94a3b8;font-weight:400">/noche</span>
+                </div>
+              </div>
+              <button
+                pButton
+                label="Ver hotel"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                style="
+                  background:linear-gradient(135deg,#0ea5e9,#0284c7);
+                  border:none;
+                  border-radius:10px;
+                  font-size:0.82rem;
+                  font-weight:600;
+                  padding:0.5rem 1rem;
+                "
+              ></button>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </p-carousel>
+  }
+</section>

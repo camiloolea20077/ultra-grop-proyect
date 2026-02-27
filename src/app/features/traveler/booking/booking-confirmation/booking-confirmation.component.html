@@ -1,0 +1,150 @@
+<div style="max-width:660px;margin:0 auto;padding:2rem 1.5rem 3rem">
+
+  @if (reservation) {
+
+    <!-- Banner de éxito -->
+    <div style="text-align:center;margin-bottom:2rem">
+      <div style="
+        width:76px;height:76px;
+        border-radius:20px;
+        background:linear-gradient(135deg,#10b981,#059669);
+        display:flex;align-items:center;justify-content:center;
+        margin:0 auto 1.25rem;
+        box-shadow:0 8px 24px rgba(16,185,129,0.4);
+      ">
+        <i class="pi pi-check" style="color:white;font-size:2rem"></i>
+      </div>
+      <h1 style="font-size:1.75rem;font-weight:800;color:#0f172a;margin:0 0 0.625rem;letter-spacing:-0.03em">¡Reserva Confirmada!</h1>
+      <p style="color:#64748b;font-size:0.95rem;max-width:440px;margin:0 auto 1rem;line-height:1.6">
+        Tu reserva fue procesada exitosamente. Recibirás confirmación por email con todos los detalles.
+      </p>
+      <span style="display:inline-block;background:#f1f5f9;border-radius:8px;padding:4px 14px;font-family:monospace;font-size:0.82rem;color:#64748b;font-weight:600">
+        ID: {{ reservation.id }}
+      </span>
+    </div>
+
+    <!-- Tarjeta de reserva -->
+    <div style="background:white;border-radius:20px;overflow:hidden;margin-bottom:1.5rem;border:1px solid rgba(148,163,184,0.12);box-shadow:0 4px 16px rgba(0,0,0,0.07)">
+
+      <!-- Header de la tarjeta -->
+      <div style="background:linear-gradient(135deg,#1e1b4b,#1e3a5f);padding:1.25rem 1.5rem;display:flex;align-items:center;gap:0.875rem">
+        <div style="width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i class="pi pi-building" style="color:white;font-size:1.2rem"></i>
+        </div>
+        <div>
+          <div style="font-weight:700;color:white;font-size:1rem">{{ reservation.hotelName }}</div>
+          <div style="color:rgba(165,180,252,0.7);font-size:0.82rem;margin-top:2px">{{ reservation.roomType }}</div>
+        </div>
+      </div>
+
+      <div style="padding:1.5rem">
+        <!-- Fechas -->
+        <div class="grid mb-5">
+          <div class="col-6">
+            <div style="background:#f0f9ff;border-radius:12px;padding:1rem;text-align:center">
+              <i class="pi pi-sign-in" style="color:#0284c7;font-size:1.1rem;display:block;margin-bottom:0.375rem"></i>
+              <div style="color:#94a3b8;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em">Check-in</div>
+              <div style="color:#1e293b;font-weight:700;font-size:0.95rem;margin-top:2px">{{ reservation.checkIn | date:'dd/MM/yyyy' }}</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:#f0fdf4;border-radius:12px;padding:1rem;text-align:center">
+              <i class="pi pi-sign-out" style="color:#059669;font-size:1.1rem;display:block;margin-bottom:0.375rem"></i>
+              <div style="color:#94a3b8;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em">Check-out</div>
+              <div style="color:#1e293b;font-weight:700;font-size:0.95rem;margin-top:2px">{{ reservation.checkOut | date:'dd/MM/yyyy' }}</div>
+            </div>
+          </div>
+        </div>
+
+        <p-divider />
+
+        <!-- Datos del huésped -->
+        <h3 style="color:#1e293b;font-weight:700;font-size:0.95rem;margin:0 0 1rem;display:flex;align-items:center;gap:0.5rem">
+          <i class="pi pi-user" style="color:#0ea5e9;font-size:0.9rem"></i>
+          Datos del Huésped
+        </h3>
+        <div class="grid mb-4">
+          <div class="col-6 mb-3">
+            <div style="color:#94a3b8;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Nombre</div>
+            <div style="color:#1e293b;font-size:0.875rem;font-weight:500">{{ reservation.guest.fullName }}</div>
+          </div>
+          <div class="col-6 mb-3">
+            <div style="color:#94a3b8;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Fecha nacimiento</div>
+            <div style="color:#1e293b;font-size:0.875rem">{{ reservation.guest.birthDate | date:'dd/MM/yyyy' }}</div>
+          </div>
+          <div class="col-6 mb-3">
+            <div style="color:#94a3b8;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Género</div>
+            <div style="color:#1e293b;font-size:0.875rem">{{ getGenderLabel(reservation.guest.gender) }}</div>
+          </div>
+          <div class="col-6 mb-3">
+            <div style="color:#94a3b8;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Documento</div>
+            <div style="color:#1e293b;font-size:0.875rem">{{ getDocTypeLabel(reservation.guest.documentType) }}: {{ reservation.guest.documentNumber }}</div>
+          </div>
+          <div class="col-6 mb-3">
+            <div style="color:#94a3b8;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Email</div>
+            <div style="color:#1e293b;font-size:0.875rem">{{ reservation.guest.email }}</div>
+          </div>
+          <div class="col-6 mb-3">
+            <div style="color:#94a3b8;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Teléfono</div>
+            <div style="color:#1e293b;font-size:0.875rem">{{ reservation.guest.phone }}</div>
+          </div>
+        </div>
+
+        <p-divider />
+
+        <!-- Contacto de emergencia -->
+        <h3 style="color:#1e293b;font-weight:700;font-size:0.95rem;margin:0 0 1rem;display:flex;align-items:center;gap:0.5rem">
+          <i class="pi pi-phone" style="color:#f59e0b;font-size:0.9rem"></i>
+          Contacto de Emergencia
+        </h3>
+        <div class="grid mb-4">
+          <div class="col-6">
+            <div style="color:#94a3b8;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Nombre</div>
+            <div style="color:#1e293b;font-size:0.875rem">{{ reservation.emergencyContact.fullName }}</div>
+          </div>
+          <div class="col-6">
+            <div style="color:#94a3b8;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px">Teléfono</div>
+            <div style="color:#1e293b;font-size:0.875rem">{{ reservation.emergencyContact.phone }}</div>
+          </div>
+        </div>
+
+        <p-divider />
+
+        <!-- Total -->
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.25rem">
+          <div style="color:#1e293b;font-weight:700;font-size:1rem">Total pagado</div>
+          <div style="font-size:1.75rem;font-weight:800;color:#0284c7;letter-spacing:-0.04em">
+            {{ reservation.totalCost | currency:'COP':'symbol-narrow':'1.0-0' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones de acción -->
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+      <button
+        pButton
+        label="Nueva Búsqueda"
+        icon="pi pi-search"
+        style="background:transparent;border:1.5px solid rgba(148,163,184,0.3);color:#64748b;border-radius:12px;font-weight:600"
+        (click)="newSearch()"
+      ></button>
+      <button
+        pButton
+        label="Ver todas las reservas"
+        icon="pi pi-calendar"
+        style="background:linear-gradient(135deg,#6366f1,#4f46e5);border:none;border-radius:12px;font-weight:700;box-shadow:0 4px 14px rgba(99,102,241,0.35)"
+        (click)="router.navigate(['/admin/reservations'])"
+      ></button>
+    </div>
+
+  } @else {
+    <div style="text-align:center;padding:4rem 2rem;background:white;border-radius:20px;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+      <div style="width:70px;height:70px;border-radius:18px;background:#f8fafc;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem">
+        <i class="pi pi-exclamation-circle" style="font-size:2rem;color:#cbd5e1"></i>
+      </div>
+      <p style="color:#64748b;margin:0 0 1.25rem;font-size:0.9rem">No hay reserva activa para mostrar.</p>
+      <button pButton label="Ir a Búsqueda" icon="pi pi-search" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);border:none;border-radius:12px;font-weight:700" (click)="router.navigate(['/traveler/search'])"></button>
+    </div>
+  }
+</div>

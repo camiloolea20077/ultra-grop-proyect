@@ -1,0 +1,162 @@
+<app-page-header
+  title="Gestión de Hoteles"
+  subtitle="Administra el catálogo de hoteles disponibles"
+  actionLabel="Nuevo Hotel"
+  actionIcon="pi pi-plus"
+  (action)="openNewHotelDialog()"
+/>
+
+<!-- Stats -->
+<div class="grid mb-6">
+  <div class="col-12 md:col-4">
+    <div class="stat-card">
+      <div style="width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#6366f1,#4f46e5);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(99,102,241,0.35);flex-shrink:0">
+        <i class="pi pi-building" style="color:white;font-size:1.2rem"></i>
+      </div>
+      <div>
+        <div style="font-size:1.75rem;font-weight:800;color:#0f172a;letter-spacing:-0.04em;line-height:1">{{ store.totalHotels() }}</div>
+        <div style="color:#64748b;font-size:0.8rem;margin-top:2px;font-weight:500">Total de hoteles</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 md:col-4">
+    <div class="stat-card">
+      <div style="width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(16,185,129,0.35);flex-shrink:0">
+        <i class="pi pi-check-circle" style="color:white;font-size:1.2rem"></i>
+      </div>
+      <div>
+        <div style="font-size:1.75rem;font-weight:800;color:#0f172a;letter-spacing:-0.04em;line-height:1">{{ store.enabledHotels().length }}</div>
+        <div style="color:#64748b;font-size:0.8rem;margin-top:2px;font-weight:500">Hoteles activos</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 md:col-4">
+    <div class="stat-card">
+      <div style="width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#f43f5e,#e11d48);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(244,63,94,0.35);flex-shrink:0">
+        <i class="pi pi-times-circle" style="color:white;font-size:1.2rem"></i>
+      </div>
+      <div>
+        <div style="font-size:1.75rem;font-weight:800;color:#0f172a;letter-spacing:-0.04em;line-height:1">{{ store.disabledHotels().length }}</div>
+        <div style="color:#64748b;font-size:0.8rem;margin-top:2px;font-weight:500">Deshabilitados</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabla -->
+<div style="background:white;border-radius:16px;overflow:hidden;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+  <p-table
+    [value]="store.hotels()"
+    [loading]="store.loading()"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[5, 10, 25]"
+    [globalFilterFields]="['name', 'city', 'address']"
+    dataKey="id"
+    styleClass="p-datatable-sm"
+    #dt
+  >
+    <ng-template pTemplate="caption">
+      <div class="flex justify-content-between align-items-center" style="padding:0.25rem 0">
+        <span style="font-weight:600;color:#1e293b;font-size:0.875rem">
+          <i class="pi pi-list" style="color:#6366f1;margin-right:6px"></i>
+          Lista de hoteles
+        </span>
+        <span class="p-input-icon-left">
+          <i class="pi pi-search" style="color:#94a3b8"></i>
+          <input
+            pInputText
+            type="text"
+            (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+            placeholder="Buscar hotel..."
+            class="p-inputtext-sm"
+            style="border-radius:10px;border-color:rgba(148,163,184,0.25)"
+          />
+        </span>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="name">Hotel <p-sortIcon field="name" /></th>
+        <th pSortableColumn="city">Ciudad <p-sortIcon field="city" /></th>
+        <th pSortableColumn="stars">Estrellas <p-sortIcon field="stars" /></th>
+        <th>Estado</th>
+        <th pSortableColumn="createdAt">Creado <p-sortIcon field="createdAt" /></th>
+        <th style="text-align:center">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-hotel>
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:0.75rem">
+            <img
+              [src]="hotel.imageUrl"
+              [alt]="hotel.name"
+              style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0"
+              onerror="this.src='https://placehold.co/44x44/e2e8f0/64748b?text=H'"
+            />
+            <div>
+              <div style="font-weight:600;color:#1e293b;font-size:0.875rem">{{ hotel.name }}</div>
+              <div style="color:#94a3b8;font-size:0.75rem">{{ hotel.address }}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <span style="display:flex;align-items:center;gap:6px;color:#475569;font-size:0.875rem">
+            <i class="pi pi-map-marker" style="color:#0ea5e9;font-size:0.7rem"></i>
+            {{ hotel.city }}
+          </span>
+        </td>
+        <td>
+          <span style="color:#d97706;letter-spacing:1px">
+            @for (_ of getStarsArray(hotel.stars); track $index) {
+              <i class="pi pi-star-fill" style="font-size:0.8rem"></i>
+            }
+          </span>
+        </td>
+        <td>
+          <app-status-badge
+            [label]="hotel.enabled ? 'Activo' : 'Inactivo'"
+            [severity]="hotel.enabled ? 'success' : 'danger'"
+          />
+        </td>
+        <td style="color:#64748b;font-size:0.875rem">{{ hotel.createdAt | date:'dd/MM/yyyy' }}</td>
+        <td>
+          <div style="display:flex;gap:4px;justify-content:center">
+            <button pButton icon="pi pi-pencil" class="p-button-rounded p-button-text" style="color:#6366f1" pTooltip="Editar" (click)="openEditDialog(hotel)"></button>
+            <button pButton icon="pi pi-th-large" class="p-button-rounded p-button-text" style="color:#64748b" pTooltip="Habitaciones" (click)="goToRooms(hotel)"></button>
+            <button pButton [icon]="hotel.enabled ? 'pi pi-eye-slash' : 'pi pi-eye'" class="p-button-rounded p-button-text" [style.color]="hotel.enabled ? '#f43f5e' : '#10b981'" [pTooltip]="hotel.enabled ? 'Deshabilitar' : 'Habilitar'" (click)="toggleStatus(hotel)"></button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6" style="text-align:center;padding:3rem 1rem;color:#94a3b8">
+          <i class="pi pi-inbox" style="font-size:2.5rem;display:block;margin-bottom:0.75rem;color:#e2e8f0"></i>
+          No hay hoteles registrados
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<!-- Diálogo formulario -->
+<p-dialog
+  [(visible)]="dialogVisible"
+  [header]="editingHotel ? 'Editar Hotel' : 'Nuevo Hotel'"
+  [modal]="true"
+  [style]="{ width: '550px' }"
+  [draggable]="false"
+  [closable]="true"
+  styleClass="border-round-xl"
+>
+  <app-hotel-form
+    [hotel]="editingHotel"
+    (saved)="onHotelSaved($event)"
+    (cancelled)="dialogVisible = false"
+  />
+</p-dialog>

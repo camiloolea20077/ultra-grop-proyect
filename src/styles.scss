@@ -1,0 +1,272 @@
+/* PrimeNG Core */
+@import 'primeicons/primeicons.css';
+@import 'primeflex/primeflex.css';
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+
+:root {
+  /* Brand – Client */
+  --brand: #0ea5e9;
+  --brand-dark: #0284c7;
+  --brand-light: #38bdf8;
+  --brand-subtle: #e0f2fe;
+
+  /* Brand – Admin */
+  --admin: #6366f1;
+  --admin-dark: #4f46e5;
+  --admin-subtle: #eef2ff;
+
+  /* Status */
+  --success: #10b981;
+  --success-subtle: #d1fae5;
+  --danger: #ef4444;
+  --danger-subtle: #fee2e2;
+  --warning: #f59e0b;
+  --warning-subtle: #fef3c7;
+
+  /* Neutrals */
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+
+  /* Surfaces */
+  --bg-app: #f0f4f8;
+  --bg-white: #ffffff;
+
+  /* Borders */
+  --border-light: rgba(148, 163, 184, 0.15);
+  --border-medium: rgba(148, 163, 184, 0.3);
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+  --shadow-brand: 0 8px 20px rgba(14, 165, 233, 0.35);
+  --shadow-admin: 0 8px 20px rgba(99, 102, 241, 0.35);
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 24px;
+}
+
+/* ============================================================
+   GLOBAL BASE
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--gray-900);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
+}
+
+/* ============================================================
+   FORM FIELDS
+   ============================================================ */
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+/* ============================================================
+   ADMIN SIDEBAR – ACTIVE NAV STATE
+   ============================================================ */
+
+.admin-nav-active {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: white !important;
+
+  .nav-icon-box {
+    background: rgba(99, 102, 241, 0.5) !important;
+  }
+}
+
+/* ============================================================
+   PRIMENG – DATATABLE OVERRIDES
+   ============================================================ */
+
+.p-datatable {
+  .p-datatable-thead > tr > th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #64748b;
+    font-size: 0.695rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.875rem 1rem;
+    border-bottom: 2px solid #f1f5f9;
+    white-space: nowrap;
+  }
+
+  .p-datatable-tbody > tr {
+    &:hover {
+      background: #f8fafc !important;
+    }
+
+    > td {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid rgba(241, 245, 249, 0.9);
+    }
+  }
+
+  .p-paginator {
+    background: #f8fafc;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    padding: 0.75rem 1rem;
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+  }
+}
+
+/* ============================================================
+   PRIMENG – CAROUSEL OVERRIDES
+   ============================================================ */
+
+.hotel-carousel {
+  .p-carousel-item {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .p-carousel-prev,
+  .p-carousel-next {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid var(--border-medium);
+    color: var(--brand);
+    box-shadow: var(--shadow-md);
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+
+    &:hover {
+      background: var(--brand);
+      color: white;
+      border-color: var(--brand);
+      box-shadow: var(--shadow-brand);
+      transform: scale(1.06);
+    }
+  }
+
+  .p-carousel-indicators {
+    padding: 1.25rem 0 0;
+    gap: 6px;
+
+    .p-carousel-indicator {
+      button {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gray-200);
+        border: none;
+        transition: all 0.2s ease;
+      }
+
+      &.p-highlight button {
+        background: var(--brand);
+        width: 24px;
+        border-radius: 4px;
+      }
+    }
+  }
+}
+
+/* ============================================================
+   HOTEL CARD – HOVER LIFT
+   ============================================================ */
+
+.hotel-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl) !important;
+
+    .hotel-card-img {
+      transform: scale(1.07);
+    }
+  }
+
+  .hotel-card-img {
+    transition: transform 0.45s ease;
+  }
+}
+
+/* ============================================================
+   VIEW TRANSITIONS
+   ============================================================ */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+/* ============================================================
+   STAT CARD
+   ============================================================ */
+
+.stat-card {
+  background: white;
+  border-radius: var(--r-lg);
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+}

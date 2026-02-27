@@ -1,0 +1,95 @@
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-column gap-4">
+      <div class="field">
+        <label class="font-semibold text-900 block mb-2">Nombre del hotel *</label>
+        <input
+          pInputText
+          formControlName="name"
+          placeholder="Ej. Grand Palace Hotel"
+          class="w-full"
+          [class.p-invalid]="isInvalid('name')"
+        />
+        @if (isInvalid('name')) {
+          <small class="p-error">El nombre es requerido (mín. 3 caracteres).</small>
+        }
+      </div>
+
+      <div class="field">
+        <label class="font-semibold text-900 block mb-2">Ciudad *</label>
+        <p-select
+          formControlName="city"
+          [options]="cities"
+          placeholder="Seleccionar ciudad"
+          class="w-full"
+          [class.p-invalid]="isInvalid('city')"
+        />
+        @if (isInvalid('city')) {
+          <small class="p-error">La ciudad es requerida.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label class="font-semibold text-900 block mb-2">Dirección *</label>
+        <input
+          pInputText
+          formControlName="address"
+          placeholder="Ej. Cra. 7 #32-16, Chapinero"
+          class="w-full"
+          [class.p-invalid]="isInvalid('address')"
+        />
+        @if (isInvalid('address')) {
+          <small class="p-error">La dirección es requerida.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label class="font-semibold text-900 block mb-2">Descripción *</label>
+        <textarea
+          pInputTextarea
+          formControlName="description"
+          rows="3"
+          placeholder="Describe las características del hotel..."
+          class="w-full"
+          [class.p-invalid]="isInvalid('description')"
+        ></textarea>
+        @if (isInvalid('description')) {
+          <small class="p-error">La descripción es requerida (mín. 10 caracteres).</small>
+        }
+      </div>
+
+      <div class="grid">
+        <div class="col-6 field">
+          <label class="font-semibold text-900 block mb-2">Estrellas *</label>
+          <p-inputnumber
+            formControlName="stars"
+            [min]="1"
+            [max]="5"
+            [showButtons]="true"
+            class="w-full"
+          />
+        </div>
+        <div class="col-6 field">
+          <label class="font-semibold text-900 block mb-2">URL Imagen</label>
+          <input
+            pInputText
+            formControlName="imageUrl"
+            placeholder="https://..."
+            class="w-full"
+          />
+        </div>
+      </div>
+
+      <div class="flex gap-3 justify-content-end pt-2 border-top-1 surface-border">
+        <p-button
+          label="Cancelar"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="cancelled.emit()"
+        />
+        <p-button
+          [label]="hotel() ? 'Guardar Cambios' : 'Crear Hotel'"
+          icon="pi pi-save"
+          type="submit"
+          [disabled]="form.invalid"
+        />
+      </div>
+    </form>

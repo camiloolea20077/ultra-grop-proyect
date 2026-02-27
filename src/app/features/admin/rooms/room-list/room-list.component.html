@@ -1,0 +1,114 @@
+<!-- Breadcrumb -->
+<div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1.5rem;font-size:0.82rem;color:#64748b">
+  <span style="display:flex;align-items:center;gap:4px;cursor:pointer;font-weight:500;transition:color 0.15s" (click)="router.navigate(['/admin/hotels'])">
+    <i class="pi pi-building" style="color:#6366f1;font-size:0.8rem"></i>
+    Hoteles
+  </span>
+  <i class="pi pi-angle-right" style="color:#cbd5e1;font-size:0.75rem"></i>
+  <span style="font-weight:600;color:#1e293b">{{ hotelStore.selectedHotel()?.name }}</span>
+</div>
+
+<app-page-header
+  title="Habitaciones"
+  [subtitle]="'Gestión de habitaciones · ' + (hotelStore.selectedHotel()?.name ?? '')"
+  actionLabel="Nueva Habitación"
+  actionIcon="pi pi-plus"
+  (action)="openNewRoomDialog()"
+/>
+
+<!-- Tabla -->
+<div style="background:white;border-radius:16px;overflow:hidden;border:1px solid rgba(148,163,184,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+  <p-table
+    [value]="roomStore.rooms()"
+    [loading]="roomStore.loading()"
+    [paginator]="true"
+    [rows]="10"
+    dataKey="id"
+    styleClass="p-datatable-sm"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Tipo</th>
+        <th>Ubicación</th>
+        <th>Costo base</th>
+        <th>Impuestos</th>
+        <th>Total/noche</th>
+        <th>Capacidad</th>
+        <th>Estado</th>
+        <th style="text-align:center">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-room>
+      <tr>
+        <td>
+          <span style="
+            background:#eef2ff;
+            color:#4f46e5;
+            border-radius:8px;
+            padding:4px 10px;
+            font-size:0.8rem;
+            font-weight:600;
+          ">{{ getRoomTypeLabel(room.type) }}</span>
+        </td>
+        <td>
+          <span style="display:flex;align-items:center;gap:5px;color:#475569;font-size:0.875rem">
+            <i class="pi pi-map-marker" style="color:#0ea5e9;font-size:0.7rem"></i>
+            {{ getLocationLabel(room.location) }}
+          </span>
+        </td>
+        <td style="color:#64748b;font-size:0.875rem">{{ room.baseCost | currency:'COP':'symbol-narrow':'1.0-0' }}</td>
+        <td style="color:#64748b;font-size:0.875rem">{{ room.taxes | currency:'COP':'symbol-narrow':'1.0-0' }}</td>
+        <td>
+          <span style="font-weight:700;color:#0284c7;font-size:0.875rem">
+            {{ (room.baseCost + room.taxes) | currency:'COP':'symbol-narrow':'1.0-0' }}
+          </span>
+        </td>
+        <td>
+          <span style="display:flex;align-items:center;gap:5px;color:#64748b;font-size:0.875rem">
+            <i class="pi pi-users" style="color:#94a3b8;font-size:0.75rem"></i>
+            {{ room.capacity }} personas
+          </span>
+        </td>
+        <td>
+          <app-status-badge
+            [label]="room.enabled ? 'Disponible' : 'No disponible'"
+            [severity]="room.enabled ? 'success' : 'danger'"
+          />
+        </td>
+        <td>
+          <div style="display:flex;gap:4px;justify-content:center">
+            <button pButton icon="pi pi-pencil" class="p-button-rounded p-button-text" style="color:#6366f1" pTooltip="Editar" (click)="openEditDialog(room)"></button>
+            <button pButton [icon]="room.enabled ? 'pi pi-eye-slash' : 'pi pi-eye'" class="p-button-rounded p-button-text" [style.color]="room.enabled ? '#f43f5e' : '#10b981'" [pTooltip]="room.enabled ? 'Deshabilitar' : 'Habilitar'" (click)="toggleStatus(room)"></button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8" style="text-align:center;padding:3rem 1rem;color:#94a3b8">
+          <i class="pi pi-inbox" style="font-size:2.5rem;display:block;margin-bottom:0.75rem;color:#e2e8f0"></i>
+          No hay habitaciones registradas para este hotel
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<!-- Diálogo -->
+<p-dialog
+  [(visible)]="dialogVisible"
+  [header]="editingRoom ? 'Editar Habitación' : 'Nueva Habitación'"
+  [modal]="true"
+  [style]="{ width: '550px' }"
+  [draggable]="false"
+  styleClass="border-round-xl"
+>
+  <app-room-form
+    [room]="editingRoom"
+    [hotelId]="hotelId"
+    (saved)="onRoomSaved($event)"
+    (cancelled)="dialogVisible = false"
+  />
+</p-dialog>
